@@ -92,9 +92,20 @@ uv run essay-detector predict --essays data/competition/test_essays.csv --out su
 
 ## Results on a held-out split
 
-The full evaluation runs on a Kaggle GPU with the notebook in `kaggle/evaluate.ipynb`. To run it yourself: `kaggle kernels push -p kaggle` (change the `id` in `kaggle/kernel-metadata.json` to your username first). Results will be added here once it finishes.
+Trained on 35,894 DAIGT v2 essays and tested on the other 8,974, on Kaggle GPUs with the notebook in `kaggle/evaluate.ipynb`. The BiLSTM used GloVe 840B (vectors found for 19,049 of its 20,000 words).
 
-Expect these numbers to be a lot higher than the leaderboard, and that's expected. The held-out essays come from the same dataset, prompts and generators as the training essays. The competition's hidden test set didn't, which is the whole difficulty of the task. Use this split to compare models against each other, not to predict how a detector will do on new data.
+| Model | Held-out ROC AUC | Training time |
+|---|---|---|
+| FNet | 0.9997 | 1 min |
+| TF-IDF ensemble, raw text (best leaderboard setup) | 0.9992 | 18 min |
+| BiLSTM + GloVe | 0.9990 | 11 min |
+| TF-IDF ensemble, cleaned text | 0.9988 | 14 min |
+| MLP on TF-IDF n-grams | 0.9981 | 10 min |
+| **Neural ensemble** (FNet, MLP, BiLSTM, TF-IDF) | **0.9993** | 35 min in total |
+
+To rerun it: `kaggle kernels push -p kaggle`, after changing the `id` in `kaggle/kernel-metadata.json` to your username.
+
+These numbers are a lot higher than the leaderboard, and that's expected. The held-out essays come from the same dataset, prompts and generators as the training essays. The competition's hidden test set didn't, which is the whole difficulty of the task. Use this split to compare models against each other, not to predict how a detector will do on new data.
 
 ## What changed from the notebooks
 
