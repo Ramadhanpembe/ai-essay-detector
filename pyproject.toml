@@ -1,0 +1,37 @@
+[project]
+name = "ai-essay-detector"
+version = "0.1.0"
+description = "Detect AI-generated student essays with a TF-IDF ensemble and a neural ensemble (Kaggle LLM - Detect AI Generated Text)"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Ramadhan Pembe" }
+]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "huggingface-hub>=0.25",
+    "keras>=3.6",
+    "keras-hub>=0.18",
+    "lightgbm>=4.5",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "tensorflow>=2.18",
+    "tokenizers>=0.20",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+essay-detector = "essay_detector.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "essay_detector"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]

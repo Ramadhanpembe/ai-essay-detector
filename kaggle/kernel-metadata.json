@@ -1,0 +1,16 @@
+{
+  "id": "ramadhanpembe/ai-essay-detector-evaluation",
+  "title": "AI Essay Detector Evaluation",
+  "code_file": "evaluate.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "thedrcat/daigt-v2-train-dataset",
+    "gargvg/glovewordembeddings"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

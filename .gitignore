@@ -1,0 +1,18 @@
+# python
+.venv/
+__pycache__
+*.pyc
+.pytest_cache
+
+# data and models (download with `essay-detector download`)
+data/
+models/
+outputs/
+*.keras
+submission.csv
+
+# notebooks
+.ipynb_checkpoints/
+
+# os
+.DS_Store
